@@ -67,6 +67,7 @@
     <Compile Include="CargoHighlightFix.cs" />
     <Compile Include="SaveGuard.cs" />
     <Compile Include="SaveReportDialog.cs" />
+    <Compile Include="ShopkeeperlessShopFix.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
