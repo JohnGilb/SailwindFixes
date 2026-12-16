@@ -1,0 +1,14 @@
+# ZorkFixes
+
+A [BepInEx](https://github.com/BepInEx/BepInEx) mod with small fixes for [Sailwind](https://store.steampowered.com/app/1764530/Sailwind/):
+
+- **Failed saves:** one broken item can make the game stop saving until it is restarted, without telling you. This repairs such items before saving, keeps saving working if a save still fails, and shows a report you can copy.
+- **Cargo highlights:** other items no longer light up while you are carrying cargo.
+
+## Installation
+
+Unzip `ZorkFixes.zip` into `Sailwind/BepInEx/plugins/`.
+
+## License
+
+[MIT](LICENSE)
