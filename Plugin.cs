@@ -12,7 +12,7 @@ namespace ZorkFixes
     {
         public const string PLUGIN_ID = "com.johngilb.zorkfixes";
         public const string PLUGIN_NAME = "ZorkFixes";
-        public const string PLUGIN_VERSION = "1.2.0";
+        public const string PLUGIN_VERSION = "1.2.1";
 
         public static Plugin Instance { get; private set; }
         public static BepInEx.Logging.ManualLogSource Log;

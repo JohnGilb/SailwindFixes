@@ -67,7 +67,6 @@
     <Compile Include="CargoHighlightFix.cs" />
     <Compile Include="SaveGuard.cs" />
     <Compile Include="SaveReportDialog.cs" />
-    <Compile Include="SleepDisembarkFix.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="CreateReleaseZip" AfterTargets="Build" Condition="'$(SkipReleaseZip)' != 'true'">
