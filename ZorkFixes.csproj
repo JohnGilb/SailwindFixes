@@ -68,6 +68,7 @@
   <ItemGroup>
     <Compile Include="Plugin.cs" />
     <Compile Include="CargoHighlightFix.cs" />
+    <Compile Include="FixSwitch.cs" />
     <Compile Include="LandDistanceWatchdog.cs" />
     <Compile Include="PauseLaunchFix.cs" />
     <Compile Include="SaveGuard.cs" />

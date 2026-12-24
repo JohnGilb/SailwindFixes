@@ -1,9 +1,7 @@
 using BepInEx;
 using BepInEx.Configuration;
-using HarmonyLib;
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 
 namespace ZorkFixes
 {
@@ -12,7 +10,7 @@ namespace ZorkFixes
     {
         public const string PLUGIN_ID = "com.johngilb.zorkfixes";
         public const string PLUGIN_NAME = "ZorkFixes";
-        public const string PLUGIN_VERSION = "1.2.1";
+        public const string PLUGIN_VERSION = "1.3.0";
 
         public static Plugin Instance { get; private set; }
         public static BepInEx.Logging.ManualLogSource Log;
@@ -24,7 +22,7 @@ namespace ZorkFixes
         /// <summary>Patch classes that failed to apply ("Type: message"). The rest of the mod still runs.</summary>
         internal static readonly List<string> PatchFailures = new List<string>();
 
-        private Harmony _harmony;
+        private readonly List<FixSwitch> _fixes = new List<FixSwitch>();
         private SaveReportDialog _dialog;
 
         private void Awake()
@@ -37,24 +35,30 @@ namespace ZorkFixes
                 "Save failures are always reported.");
             _dialog = gameObject.AddComponent<SaveReportDialog>();
 
-            // One patch class at a time, so a class the game no longer matches doesn't take the others with it.
-            _harmony = new Harmony(PLUGIN_ID);
-            foreach (Type type in AccessTools.GetTypesFromAssembly(Assembly.GetExecutingAssembly()))
-            {
-                try
-                {
-                    _harmony.CreateClassProcessor(type).Patch();
-                }
-                catch (Exception e)
-                {
-                    PatchFailures.Add(type.Name + ": " + (e.InnerException ?? e).Message);
-                    Log.LogError("ZorkFixes: patching " + type.Name + " failed: " + e);
-                }
-            }
+            // Every patch class belongs to one of these; a class that is not listed is not applied.
+            AddFix("FailedSaves",
+                "Repair broken items before saving, and keep saving working if a save still fails.",
+                typeof(SaveGuard_SaveGame), typeof(SaveGuard_DoSaveGame), typeof(SaveGuard_PrepareSaveData),
+                typeof(SaveGuard_SaveModData), typeof(SaveGuard_PushBackups));
+            AddFix("CargoHighlights",
+                "Stop other items from lighting up while you are carrying cargo.",
+                typeof(CargoHighlightFix));
+            AddFix("RoughSeasInPort",
+                "Restart the game's measurement of your distance from land when it gets stuck, which gives ports open-ocean waves and wind.",
+                typeof(LandDistanceWatchdog));
+            AddFix("SleepFlooding",
+                "Ease the waves down as you fall asleep and back up as you wake, instead of all at once.",
+                typeof(SleepSwellFix));
+            AddFix("PauseLaunch",
+                "Keep your ship from being thrown into the air, or dropped, when you unpause.",
+                typeof(PausedMassFix), typeof(ResumePositionFix));
             Log.LogInfo(PatchFailures.Count == 0
                 ? "ZorkFixes patches applied successfully!" + (Generation > 1 ? " (generation " + Generation + ")" : "")
                 : "ZorkFixes applied its patches with " + PatchFailures.Count + " failure(s).");
         }
+
+        private void AddFix(string name, string description, params Type[] patches) =>
+            _fixes.Add(new FixSwitch(Config, name, description, patches));
 
         /// <summary>
         /// Stops this generation of the mod completely: the report dialog, every Harmony patch, then this component.
@@ -68,7 +72,9 @@ namespace ZorkFixes
             _dialog = null;
             try
             {
-                _harmony?.UnpatchSelf();
+                foreach (FixSwitch fix in _fixes)
+                    fix.Teardown();
+                _fixes.Clear();
                 report.Add("unpatched " + PLUGIN_ID);
             }
             catch (Exception e)

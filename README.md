@@ -10,6 +10,20 @@ A [BepInEx](https://github.com/BepInEx/BepInEx) mod with small fixes for [Sailwi
 
 AI Tools were used in the development of this mod.
 
+## Settings
+
+Each fix can be turned off, for example if a game update fixes the bug itself. The settings are in `BepInEx/config/com.johngilb.zorkfixes.cfg`, under `[Fixes]`. All are on by default:
+
+| Setting | Fix |
+| --- | --- |
+| `FailedSaves` | Failed saves |
+| `CargoHighlights` | Cargo highlights |
+| `RoughSeasInPort` | Rough seas in port |
+| `SleepFlooding` | Flooding while you sleep |
+| `PauseLaunch` | Ships thrown into the air after a pause |
+
+Edit the file while the game is closed, or use a settings mod such as Configuration Manager to change them while playing.
+
 ## Installation
 
 Unzip `ZorkFixes.zip` into `Sailwind/BepInEx/plugins/`.
