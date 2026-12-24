@@ -69,6 +69,7 @@
     <Compile Include="Plugin.cs" />
     <Compile Include="CargoHighlightFix.cs" />
     <Compile Include="LandDistanceWatchdog.cs" />
+    <Compile Include="PauseLaunchFix.cs" />
     <Compile Include="SaveGuard.cs" />
     <Compile Include="SaveReportDialog.cs" />
     <Compile Include="SleepSwellFix.cs" />

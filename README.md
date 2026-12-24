@@ -6,6 +6,7 @@ A [BepInEx](https://github.com/BepInEx/BepInEx) mod with small fixes for [Sailwi
 - **Cargo highlights:** other items no longer light up while you are carrying cargo.
 - **Rough seas in port:** the game can lose track of how far you are from land while loading (seen with Terra Incognita), which gives every port open-ocean waves and wind. This notices and restarts the measurement.
 - **Flooding while you sleep:** the game cuts the waves to a quarter the instant you fall asleep, which can drop your ship and fill the bilge at once. This eases them down as you fall asleep and back up as you wake.
+- **Ships thrown into the air after a pause:** while the game is paused, your ship's physics body slowly drifts away from the ship you see, and on resuming she can jump to it. This stops most of the drift and always puts her back where she was.
 
 AI Tools were used in the development of this mod.
 
