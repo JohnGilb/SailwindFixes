@@ -43,6 +43,9 @@
     <Reference Include="Assembly-CSharp-firstpass">
       <HintPath>D:\Program Files (x86)\Steam\steamapps\common\Sailwind\Sailwind_Data\Managed\Assembly-CSharp-firstpass.dll</HintPath>
     </Reference>
+    <Reference Include="Crest">
+      <HintPath>D:\Program Files (x86)\Steam\steamapps\common\Sailwind\Sailwind_Data\Managed\Crest.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="Microsoft.CSharp" />
@@ -68,6 +71,7 @@
     <Compile Include="LandDistanceWatchdog.cs" />
     <Compile Include="SaveGuard.cs" />
     <Compile Include="SaveReportDialog.cs" />
+    <Compile Include="SleepSwellFix.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="CreateReleaseZip" AfterTargets="Build" Condition="'$(SkipReleaseZip)' != 'true'">

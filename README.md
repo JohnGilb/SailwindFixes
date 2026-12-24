@@ -5,6 +5,7 @@ A [BepInEx](https://github.com/BepInEx/BepInEx) mod with small fixes for [Sailwi
 - **Failed saves:** one broken item can make the game stop saving until it is restarted, without telling you. This repairs such items before saving, keeps saving working if a save still fails, and shows a report you can copy.
 - **Cargo highlights:** other items no longer light up while you are carrying cargo.
 - **Rough seas in port:** the game can lose track of how far you are from land while loading (seen with Terra Incognita), which gives every port open-ocean waves and wind. This notices and restarts the measurement.
+- **Flooding while you sleep:** the game cuts the waves to a quarter the instant you fall asleep, which can drop your ship and fill the bilge at once. This eases them down as you fall asleep and back up as you wake.
 
 AI Tools were used in the development of this mod.
 
