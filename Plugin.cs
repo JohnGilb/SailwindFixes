@@ -10,7 +10,7 @@ namespace ZorkFixes
     {
         public const string PLUGIN_ID = "com.johngilb.zorkfixes";
         public const string PLUGIN_NAME = "ZorkFixes";
-        public const string PLUGIN_VERSION = "1.3.1";
+        public const string PLUGIN_VERSION = "1.4.0";
 
         public static Plugin Instance { get; private set; }
         public static BepInEx.Logging.ManualLogSource Log;
@@ -49,6 +49,9 @@ namespace ZorkFixes
             AddFix("SleepFlooding",
                 "Ease the waves down as you fall asleep and back up as you wake, instead of all at once.",
                 typeof(SleepSwellFix));
+            AddFix("StuckAfterPause",
+                "Keep you able to walk when something pushes you while the game is paused, and repair the food and water that breaks.",
+                typeof(StuckAfterPauseFix), typeof(StuckAfterPauseFix_LoadNeeds));
             Log.LogInfo(PatchFailures.Count == 0
                 ? "ZorkFixes patches applied successfully!" + (Generation > 1 ? " (generation " + Generation + ")" : "")
                 : "ZorkFixes applied its patches with " + PatchFailures.Count + " failure(s).");

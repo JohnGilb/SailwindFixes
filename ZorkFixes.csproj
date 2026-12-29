@@ -46,6 +46,9 @@
     <Reference Include="Crest">
       <HintPath>D:\Program Files (x86)\Steam\steamapps\common\Sailwind\Sailwind_Data\Managed\Crest.dll</HintPath>
     </Reference>
+    <Reference Include="Oculus.VR">
+      <HintPath>D:\Program Files (x86)\Steam\steamapps\common\Sailwind\Sailwind_Data\Managed\Oculus.VR.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="Microsoft.CSharp" />
@@ -73,6 +76,7 @@
     <Compile Include="SaveGuard.cs" />
     <Compile Include="SaveReportDialog.cs" />
     <Compile Include="SleepSwellFix.cs" />
+    <Compile Include="StuckAfterPauseFix.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="CreateReleaseZip" AfterTargets="Build" Condition="'$(SkipReleaseZip)' != 'true'">

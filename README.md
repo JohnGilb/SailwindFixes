@@ -6,6 +6,7 @@ A [BepInEx](https://github.com/BepInEx/BepInEx) mod with small fixes for [Sailwi
 - **Cargo highlights:** other items no longer light up while you are carrying cargo.
 - **Rough seas in port:** the game can lose track of how far you are from land while loading (seen with Terra Incognita), which gives every port open-ocean waves and wind. This notices and restarts the measurement.
 - **Flooding while you sleep:** the game cuts the waves to a quarter the instant you fall asleep, which can drop your ship and fill the bilge at once. This eases them down as you fall asleep and back up as you wake.
+- **Stuck after pausing:** if something pushed you while the game was paused, you could no longer walk until you restarted, and your food and water bars could then stay empty. This keeps you walking, and repairs the bars in a save made while stuck.
 
 AI Tools were used in the development of this mod.
 
@@ -19,6 +20,7 @@ Each fix can be turned off, for example if a game update fixes the bug itself. T
 | `CargoHighlights` | Cargo highlights |
 | `RoughSeasInPort` | Rough seas in port |
 | `SleepFlooding` | Flooding while you sleep |
+| `StuckAfterPause` | Stuck after pausing |
 
 Edit the file while the game is closed, or use a settings mod such as Configuration Manager to change them while playing.
 
