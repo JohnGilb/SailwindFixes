@@ -75,6 +75,7 @@
     <Compile Include="LandDistanceWatchdog.cs" />
     <Compile Include="SaveGuard.cs" />
     <Compile Include="SaveReportDialog.cs" />
+    <Compile Include="ShopChipLogFix.cs" />
     <Compile Include="SleepSwellFix.cs" />
     <Compile Include="StuckAfterPauseFix.cs" />
   </ItemGroup>

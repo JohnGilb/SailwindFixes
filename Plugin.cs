@@ -52,6 +52,9 @@ namespace ZorkFixes
             AddFix("StuckAfterPause",
                 "Keep you able to walk when something pushes you while the game is paused, and repair the food and water that breaks.",
                 typeof(StuckAfterPauseFix), typeof(StuckAfterPauseFix_LoadNeeds));
+            AddFix("ShopChipLogs",
+                "Keep the float of a chip log for sale on its reel. On far islands added by mods it could be flung away, which stops items from highlighting or being clicked, on and off.",
+                typeof(ShopChipLogFix));
             Log.LogInfo(PatchFailures.Count == 0
                 ? "ZorkFixes patches applied successfully!" + (Generation > 1 ? " (generation " + Generation + ")" : "")
                 : "ZorkFixes applied its patches with " + PatchFailures.Count + " failure(s).");
