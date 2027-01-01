@@ -55,6 +55,9 @@ namespace ZorkFixes
             AddFix("ShopChipLogs",
                 "Keep the float of a chip log for sale on its reel. On far islands added by mods it could be flung away, which stops items from highlighting or being clicked, on and off.",
                 typeof(ShopChipLogFix));
+            AddFix("FalseGrounding",
+                "Stop a ship from running aground on her own parts, such as the water in her bilge, which wakes you over and over in open water.",
+                typeof(FalseGroundingFix));
             Log.LogInfo(PatchFailures.Count == 0
                 ? "ZorkFixes patches applied successfully!" + (Generation > 1 ? " (generation " + Generation + ")" : "")
                 : "ZorkFixes applied its patches with " + PatchFailures.Count + " failure(s).");
